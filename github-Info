@@ -1,0 +1,31 @@
+const fetch = require('node-fetch');
+
+module.exports = async function(username) {
+  if (!username) {
+    console.log('Username is required');
+    return;
+  }
+
+  try {
+    const userRes = await fetch(`https://api.github.com/users/${username}`);
+    if (!userRes.ok) {
+      console.log('Wrong username');
+      return;
+    }
+
+    const user = await userRes.json();
+
+    const repoRes = await fetch(`https://api.github.com/users/${username}/repos`);
+    const repos = await repoRes.json();
+
+    console.log('Username:', user.login);
+    console.log('Repositories:', repos.length);
+  } catch (err) {
+    console.log('Network error');
+  }
+};
+
+
+const getUserGit = require('./github-Info');
+
+getUserGit('kentcdodds');
